@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Save Info | حافظة معلوماتك</title>
+<meta name="description" content="احفظ المعلومات والمهام والبيانات على جهازك">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><img src="icons/logo.png" alt="" width="48" height="48"><h1 dir="ltr">Save Info</h1></div>
+  <input id="search" type="search" placeholder="ابحث في محفوظاتك" aria-label="بحث">
+</header>
+<nav id="tabs"></nav>
+<main>
+  <div class="tools">
+    <button id="paste">لصق من الحافظة</button>
+    <button id="export">تصدير نسخة</button>
+    <button id="import">استيراد نسخة</button>
+    <input id="file" type="file" accept=".json" hidden>
+  </div>
+  <div id="list"></div>
+</main>
+<button id="add" aria-label="إضافة عنصر">+</button>
+<dialog id="editor">
+  <form method="dialog" id="form">
+    <h2 id="heading"></h2>
+    <label>النوع<select id="type"><option value="info">معلومة</option><option value="task">مهمة</option><option value="data">بيانات</option></select></label>
+    <label>العنوان (اختياري)<input id="title" maxlength="120"></label>
+    <label>المحتوى<textarea id="body" rows="6" dir="auto" required></textarea></label>
+    <div class="row"><button class="primary" value="save">حفظ</button><button value="cancel" formnovalidate>إلغاء</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status"><span></span><button hidden>تراجع</button></div>
+<script src="app.js"></script>
+</body>
+</html>
